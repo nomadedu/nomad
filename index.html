@@ -25,6 +25,20 @@ html,body{margin:0;height:100%;background:#2e3566;overflow:hidden}
 <div id="splash"><img src="icon-192.png" alt=""><div>노마드 데스크</div><div style="opacity:.7;font-size:13px">불러오는 중이에요…</div></div>
 <iframe id="app" src="https://script.google.com/macros/s/AKfycbz-KSwwZZKMhBM85xiqYS02WHcYMd2VMQbWnwGnSYIm7HfA_bIgBl_wV9OJKTA8_pv0KA/exec" title="노마드 데스크" allow="clipboard-write"></iframe>
 <script>
+window.addEventListener('message', function (e) {
+  var h = ''; try { h = new URL(e.origin).hostname; } catch (x) { return; }
+  if (!/\.googleusercontent\.com$/.test(h)) return;
+  var d = e.data || {};
+  try {
+    if (d.nd === 'get') {
+      var o = {};
+      for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf('nd_') === 0) o[k] = localStorage.getItem(k); }
+      e.source.postMessage({ nd: 'dump', data: o }, e.origin);
+    } else if (d.nd === 'set' && typeof d.k === 'string' && d.k.indexOf('nd_') === 0 && d.k.length < 60) {
+      if (d.v == null) localStorage.removeItem(d.k); else localStorage.setItem(d.k, String(d.v).slice(0, 4000));
+    }
+  } catch (x) {}
+});
 document.getElementById('app').addEventListener('load', function () { setTimeout(function () { document.getElementById('splash').classList.add('hide'); }, 400); });
 setTimeout(function () { document.getElementById('splash').classList.add('hide'); }, 8000);
 </script>
