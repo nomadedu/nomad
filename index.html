@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>노마드 데스크</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="노마드">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#2e3566">
+<style>
+html,body{margin:0;height:100%;background:#2e3566;overflow:hidden}
+#app{position:fixed;left:0;right:0;bottom:0;top:env(safe-area-inset-top);width:100%;height:calc(100% - env(safe-area-inset-top));border:0;background:#efeae0}
+#splash{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#2e3566;color:#fbf8f1;font:15px/1.5 sans-serif;transition:opacity .3s;z-index:2}
+#splash img{width:112px;height:112px;image-rendering:pixelated;animation:b 1.2s steps(2) infinite}
+#splash.hide{opacity:0;pointer-events:none}
+@keyframes b{50%{transform:translateY(-4px)}}
+</style>
+</head>
+<body>
+<div id="splash"><img src="icon-192.png" alt=""><div>노마드 데스크</div><div style="opacity:.7;font-size:13px">불러오는 중이에요…</div></div>
+<iframe id="app" src="https://script.google.com/macros/s/AKfycbz-KSwwZZKMhBM85xiqYS02WHcYMd2VMQbWnwGnSYIm7HfA_bIgBl_wV9OJKTA8_pv0KA/exec" title="노마드 데스크" allow="clipboard-write"></iframe>
+<script>
+document.getElementById('app').addEventListener('load', function () { setTimeout(function () { document.getElementById('splash').classList.add('hide'); }, 400); });
+setTimeout(function () { document.getElementById('splash').classList.add('hide'); }, 8000);
+</script>
+</body>
+</html>
