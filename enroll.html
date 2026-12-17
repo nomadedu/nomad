@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>노마드 1월 정시대비반 수강 확인서</title>
+<title>노마드 2027년 1–2월 정시대비반 수강 확인서</title>
 <meta name="theme-color" content="#1f1d2b">
 <link rel="icon" type="image/png" href="icon-32.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
@@ -18,12 +18,15 @@ button,input,select,textarea{font:inherit;color:inherit}
 .wrap{max-width:620px;margin:0 auto;padding:0 14px 48px}
 header{padding:calc(22px + env(safe-area-inset-top)) 4px 14px}
 header .ac{font-size:13px;color:var(--mut);font-weight:600}
-header h1{font-size:26px;line-height:1.25;margin:4px 0 0;letter-spacing:-.02em}
-.band{background:var(--org);color:#fff;border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;font-size:14px}
-.band b{display:block;font-size:12px;opacity:.85;font-weight:600}
-.band span{font-weight:700}
-.due{margin:10px 2px 0;font-size:14px;font-weight:700}
-.due em{font-style:normal;color:var(--org)}
+header h1{font-size:32px;line-height:1.22;margin:6px 0 0;letter-spacing:-.03em;font-weight:800}
+header h1 small{display:block;font-size:20px;color:var(--org);letter-spacing:-.01em;margin-bottom:2px}
+.band{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.band>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.band b{display:block;font-size:13px;color:var(--org);font-weight:700}
+.band span{display:block;font-size:18px;font-weight:800;line-height:1.35;margin-top:2px}
+.band em{display:block;font-style:normal;font-size:13px;color:var(--mut);font-weight:500;margin-top:2px}
+.due{margin:10px 0 0;background:var(--org);color:#fff;border-radius:14px;padding:14px 16px;font-size:20px;font-weight:800;text-align:center;letter-spacing:-.01em}
+.due small{display:block;font-size:13px;font-weight:600;opacity:.9;margin-bottom:2px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 16px;margin-top:14px}
 .card h2{font-size:18px;margin:0 0 4px;display:flex;align-items:center;gap:8px}
 .card h2 i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-size:14px;display:grid;place-items:center;flex:none}
@@ -38,6 +41,8 @@ textarea.in{min-height:96px;resize:vertical}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
 .opt{position:relative}
 .opt input{position:absolute;opacity:0;inset:0}
+.subj .opts{display:grid;grid-template-columns:1fr 1fr}
+.subj .opt span{height:100%;min-height:64px;display:flex;flex-direction:column;justify-content:center}
 .opt span{display:block;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;min-height:46px;font-weight:600;cursor:pointer;background:#fff}
 .opt input:checked+span{border-color:var(--ink);background:var(--ink);color:#fff}
 .opt input:focus-visible+span{outline:3px solid var(--org);outline-offset:2px}
@@ -47,6 +52,7 @@ textarea.in{min-height:96px;resize:vertical}
 .subj h3{margin:0 0 8px;font-size:16px}
 .subj.en h3{color:var(--blue)}
 .subj.en .opt input:checked+span{border-color:var(--blue);background:var(--blue)}
+.subj .opt small{display:block;font-size:12px;font-weight:500;opacity:.8}
 .day small{display:block;font-size:12px;font-weight:500;opacity:.8}
 .tip{font-size:13.5px;color:var(--org);font-weight:600;margin:12px 0 0}
 .warn{font-size:13.5px;color:#c0392b;margin:8px 0 0}
@@ -55,7 +61,7 @@ textarea.in{min-height:96px;resize:vertical}
 .grid2 label.f{margin-top:6px}
 .btn{display:block;width:100%;border:0;border-radius:14px;background:var(--ink);color:#fff;font-weight:800;font-size:17px;min-height:56px;margin-top:18px;cursor:pointer}
 .btn:disabled{opacity:.5}
-.note{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--org);border-radius:12px;padding:14px 16px;margin-top:14px;font-size:14.5px;line-height:1.75}
+.note{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--org);border-radius:12px;padding:16px 18px;margin-top:14px;font-size:17px;line-height:1.75;font-weight:500}
 .note b{color:var(--org)}
 .err{color:#c0392b;font-size:14px;min-height:20px;margin-top:10px;text-align:center}
 .done{text-align:center;padding:34px 18px}
@@ -70,15 +76,15 @@ footer{text-align:center;color:var(--mut);font-size:12.5px;margin-top:22px}
 <div class="wrap">
   <header>
     <div class="ac">노마드국어영어학원 · 대전예고</div>
-    <h1>1월 정시대비반<br>수강 확인서</h1>
+    <h1><small>2027년 1–2월</small>정시대비반<br>수강 확인서</h1>
   </header>
   <div class="band">
-    <div><b>개강</b><span>1/4(월)~ 순차 개강</span></div>
-    <div><b>수강료</b><span>4주 기준 30만원</span></div>
-    <div><b>정규 수업</b><span>오후 5–8시</span></div>
-    <div><b>개인 자습·피드백</b><span>오후 3–5시</span></div>
+    <div><b>개강</b><span>1월 4일(월)</span><em>반별 요일에 맞춰 순차 개강</em></div>
+    <div><b>수강료</b><span>4주 30만원</span><em>반당 · 5주인 달은 37.5만원</em></div>
+    <div><b>정규 수업</b><span>오후 5–8시</span><em>반별 요일 · 3시간</em></div>
+    <div><b>개인 자습·피드백</b><span>오후 3–5시</span><em>학원에서 자습 + 질문</em></div>
   </div>
-  <p class="due">제출 기한 <em>12월 24일(목)</em>까지</p>
+  <div class="due"><small>제출 기한</small>12월 24일(목)까지</div>
 
   <form id="f" novalidate>
     <section class="card">
@@ -169,8 +175,8 @@ function dayOpt(name, d) { return '<label class="opt day"><input type="radio" na
 function drawClasses() {
   const c = CLASSES[grade];
   if (!c) { $('#koOpts').innerHTML = $('#enOpts').innerHTML = '<p class="lead" style="margin:0">학년을 먼저 골라 주세요.</p>'; return; }
-  $('#koOpts').innerHTML = c.ko.map(d => dayOpt('ko', d)).join('') + '<label class="opt"><input type="radio" name="ko" value="겨울학기 휴원"><span>겨울학기 휴원</span></label>';
-  $('#enOpts').innerHTML = c.en.map(d => dayOpt('en', d)).join('') + '<label class="opt"><input type="radio" name="en" value="겨울학기 휴원"><span>겨울학기 휴원</span></label>';
+  $('#koOpts').innerHTML = c.ko.map(d => dayOpt('ko', d)).join('') + '<label class="opt"><input type="radio" name="ko" value="겨울학기 휴원"><span>겨울학기 휴원 <small>1–2월 수업 쉬어요</small></span></label>';
+  $('#enOpts').innerHTML = c.en.map(d => dayOpt('en', d)).join('') + '<label class="opt"><input type="radio" name="en" value="겨울학기 휴원"><span>겨울학기 휴원 <small>1–2월 수업 쉬어요</small></span></label>';
 }
 drawClasses();
 const val = n => (document.querySelector('input[name="' + n + '"]:checked') || {}).value || '';
