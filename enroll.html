@@ -18,8 +18,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .wrap{max-width:620px;margin:0 auto;padding:0 14px 48px}
 header{padding:calc(22px + env(safe-area-inset-top)) 4px 14px}
 header .ac{font-size:13px;color:var(--mut);font-weight:600}
-header h1{font-size:32px;line-height:1.22;margin:6px 0 0;letter-spacing:-.03em;font-weight:800}
-header h1 small{display:block;font-size:20px;color:var(--org);letter-spacing:-.01em;margin-bottom:2px}
+header h1{font-size:clamp(26px,8vw,40px);line-height:1.2;margin:6px 0 0;letter-spacing:-.04em;font-weight:800;white-space:nowrap}
+header h1 small{display:block;font-size:.62em;color:var(--org);letter-spacing:-.02em;margin-bottom:2px}
 .band{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .band>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
 .band b{display:block;font-size:13px;color:var(--org);font-weight:700}
@@ -69,6 +69,8 @@ textarea.in{min-height:96px;resize:vertical}
 .done p{color:var(--mut);margin:8px 0 0}
 .sum{text-align:left;background:var(--bg);border-radius:12px;padding:12px 14px;margin-top:16px;font-size:14.5px;line-height:1.8}
 .ghost{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
+/* 각진 박스 */
+.card,.band>div,.due,.opt span,.subj,.in,.note,.btn,.sum{border-radius:3px!important}
 footer{text-align:center;color:var(--mut);font-size:12.5px;margin-top:22px}
 </style>
 </head>
@@ -76,11 +78,11 @@ footer{text-align:center;color:var(--mut);font-size:12.5px;margin-top:22px}
 <div class="wrap">
   <header>
     <div class="ac">노마드국어영어학원 · 대전예고</div>
-    <h1><small>2027년 1–2월</small>정시대비반<br>수강 확인서</h1>
+    <h1><small>2027년 1–2월</small>정시대비반 수강 확인서</h1>
   </header>
   <div class="band">
     <div><b>개강</b><span>1월 4일(월)</span><em>반별 요일에 맞춰 순차 개강</em></div>
-    <div><b>수강료</b><span>4주 30만원</span><em>반당 · 5주인 달은 37.5만원</em></div>
+    <div><b>수강료</b><span>4주 30만원</span><em>반당</em></div>
     <div><b>정규 수업</b><span>오후 5–8시</span><em>반별 요일 · 3시간</em></div>
     <div><b>개인 자습·피드백</b><span>오후 3–5시</span><em>학원에서 자습 + 질문</em></div>
   </div>
