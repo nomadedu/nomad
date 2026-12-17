@@ -288,3 +288,25 @@
   if (Stu.d && Stu.sess) Stu.render();
   else if (Tch.d && Tch.pw) Tch.render();
 })();
+
+// 영상·사진 링크는 앱 안 창에서 바로 열어요 (홈 화면 앱·앱 안 창에서는 새 탭이 막힐 때가 있어요)
+(function () {
+  var N = window.ND;
+  if (!N || !N.modal || window.__ndDriveView) return;
+  window.__ndDriveView = true;
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href*="drive.google.com/file/d/"]') : null;
+    if (!a || a.hasAttribute('data-nd-raw')) return;
+    var m = String(a.getAttribute('href')).match(/\/file\/d\/([\w-]+)/);
+    if (!m) return;
+    e.preventDefault(); e.stopPropagation();
+    var id = m[1], isVid = a.classList.contains('pf-go') || /영상|타임랩스/.test(a.textContent || '') || !!a.closest('.pv-tl, .tl');
+    N.modal(isVid ? '타임랩스 영상 ▶' : '인증 자료',
+      '<div style="height:min(68vh,560px);background:#111;border:3px solid #1f1d2b"><iframe src="https://drive.google.com/file/d/' + id + '/preview" style="width:100%;height:100%;border:0;display:block" allow="autoplay; fullscreen" allowfullscreen></iframe></div>' +
+      '<p style="font-size:12.5px;margin:8px 0 0;line-height:1.55;color:#5e586c">방금 올린 영상은 구글 드라이브에서 정리하는 데 몇 분 걸릴 수 있어요. 안 나오면 잠시 뒤 다시 열어 주세요. <a href="https://drive.google.com/file/d/' + id + '/view" target="_blank" rel="noopener" data-nd-raw="1">새 창에서 열기</a></p>',
+      function (mb) {
+        var raw = mb.querySelector('[data-nd-raw]');
+        if (raw) raw.addEventListener('click', function (ev) { ev.stopPropagation(); }, true);
+      });
+  }, true);
+})();
