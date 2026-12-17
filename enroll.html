@@ -19,15 +19,16 @@ button,input,select,textarea{font:inherit;color:inherit}
 header{padding:calc(22px + env(safe-area-inset-top)) 4px 14px}
 header .ac{font-size:13px;color:var(--mut);font-weight:600}
 header h1{font-size:clamp(26px,8vw,40px);line-height:1.2;margin:6px 0 0;letter-spacing:-.04em;font-weight:800;white-space:nowrap}
-header h1 small{display:block;font-size:.62em;color:var(--org);letter-spacing:-.02em;margin-bottom:2px}
+header h1 small{display:block;font-size:1em;color:var(--org);letter-spacing:-.04em;margin:0}
 .band{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .band>div{background:var(--card);border:1.5px solid var(--ink);border-radius:14px;padding:14px 14px 16px}
-.band b{display:block;font-size:16px;color:var(--org);font-weight:800}
-.band span{display:block;font-size:clamp(20px,6.2vw,26px);font-weight:800;line-height:1.3;margin-top:4px;letter-spacing:-.02em}
+.band b,.band span{display:block;font-size:clamp(19px,5.6vw,24px);font-weight:800;line-height:1.3;letter-spacing:-.02em}
+.band b{color:var(--org)}
+.band span{margin-top:2px}
 .self{margin:8px 0 0;background:var(--card);border:1.5px solid var(--ink);border-radius:3px;padding:12px 14px;font-size:16.5px;font-weight:700;text-align:center}
 .self em{font-style:normal;color:var(--org)}
-.due{margin:10px 0 0;background:var(--org);color:#fff;border-radius:14px;padding:14px 16px;font-size:20px;font-weight:800;text-align:center;letter-spacing:-.01em}
-.due small{display:block;font-size:13px;font-weight:600;opacity:.9;margin-bottom:2px}
+.due{margin:10px 0 0;background:var(--org);color:#fff;border-radius:14px;padding:16px 14px;font-size:clamp(19px,5.6vw,24px);font-weight:800;text-align:center;letter-spacing:-.02em;white-space:nowrap}
+.due small{font-size:1em;font-weight:800;margin-right:.4em}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 16px;margin-top:14px}
 .card h2{font-size:18px;margin:0 0 4px;display:flex;align-items:center;gap:8px}
 .card h2 i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-size:14px;display:grid;place-items:center;flex:none}
@@ -64,6 +65,8 @@ textarea.in{min-height:96px;resize:vertical}
 .btn:disabled{opacity:.5}
 .note{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--org);border-radius:12px;padding:16px 18px;margin-top:14px;font-size:17px;line-height:1.75;font-weight:500}
 .note b{color:var(--org)}
+.note p{margin:0}
+.note p+p{margin-top:10px}
 .err{color:#c0392b;font-size:14px;min-height:20px;margin-top:10px;text-align:center}
 .done{text-align:center;padding:34px 18px}
 .done h2{display:block;font-size:22px}
@@ -85,7 +88,7 @@ footer{text-align:center;color:var(--mut);font-size:12.5px;margin-top:22px}
     <div><b>개강</b><span>1월 4일(월)</span></div>
     <div><b>수강료</b><span>4주 30만원</span></div>
     <div><b>정규 수업</b><span>오후 5–8시</span></div>
-    <div><b>개인 자습·피드백</b><span>오후 3–5시</span></div>
+    <div><b>자습·피드백</b><span>오후 3–5시</span></div>
   </div>
   <p class="self"><em>오후 3–5시</em> · 평일 월–목<br>학원에서 개인 자습 가능합니다</p>
   <div class="due"><small>제출 기한</small>12월 24일(목)까지</div>
@@ -124,9 +127,9 @@ footer{text-align:center;color:var(--mut);font-size:12.5px;margin-top:22px}
     </section>
 
     <div class="note">
-      <b>12월 21일(월)~24일(목) 주간</b>에 개별 학습 리포트를 전달드립니다.<br>
-      리포트는 하프모의고사 응시 학생에 한해 보내드려요.<br>
-      내신 최종 등급과 합산 점수 등 결과를 학원으로 전달해 주시면 데이터로 정리해 두겠습니다.
+      <p><b>12월 21일(월)~24일(목) 주간</b>에<br>개별 학습 리포트를 전달드립니다.</p>
+      <p>리포트는 하프모의고사<br>응시 학생에 한해 보내드려요.</p>
+      <p>내신 최종 등급과 합산 점수는<br>학원으로 알려 주시면<br>데이터로 정리해 두겠습니다.</p>
     </div>
 
     <div class="err" id="err" role="alert"></div>
