@@ -55,6 +55,8 @@ textarea.in{min-height:96px;resize:vertical}
 .grid2 label.f{margin-top:6px}
 .btn{display:block;width:100%;border:0;border-radius:14px;background:var(--ink);color:#fff;font-weight:800;font-size:17px;min-height:56px;margin-top:18px;cursor:pointer}
 .btn:disabled{opacity:.5}
+.note{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--org);border-radius:12px;padding:14px 16px;margin-top:14px;font-size:14.5px;line-height:1.75}
+.note b{color:var(--org)}
 .err{color:#c0392b;font-size:14px;min-height:20px;margin-top:10px;text-align:center}
 .done{text-align:center;padding:34px 18px}
 .done h2{display:block;font-size:22px}
@@ -107,44 +109,15 @@ footer{text-align:center;color:var(--mut);font-size:12.5px;margin-top:22px}
     </section>
 
     <section class="card">
-      <h2><i>2</i>1월 수강이 어렵거나 고민된다면</h2>
-      <p class="lead">해당하는 것이 있으면 골라 주세요.</p>
-      <div class="opts">
-        <label class="opt"><input type="checkbox" name="worry" value="겨울학기 휴원"><span>겨울학기 휴원</span></label>
-        <label class="opt"><input type="checkbox" name="worry" value="담당 선생님과 상담 필요"><span>담당 선생님과 상담 필요</span></label>
-      </div>
-      <p class="lead" style="margin-top:10px;font-size:13px">겨울학기에 휴원하면 3월 내신 개강 때 기존 재원생 반 배정 후 순차적으로 입반해요.</p>
-    </section>
-
-    <section class="card">
-      <h2><i>3</i>부모님과 함께 이야기해 주세요</h2>
-      <div class="ask">어떤 전형으로 준비할지, 공부 시간은 얼마나 낼 수 있는지, 어떤 과목에 더 힘을 쓸지 함께 이야기해 보세요.</div>
-      <label class="f">준비하는 입시 방향</label>
-      <div class="opts">
-        <label class="opt"><input type="radio" name="dir" value="수시"><span>수시</span></label>
-        <label class="opt"><input type="radio" name="dir" value="정시"><span>정시</span></label>
-        <label class="opt"><input type="radio" name="dir" value="수시·정시 함께"><span>수시·정시 함께</span></label>
-        <label class="opt"><input type="radio" name="dir" value="아직 고민 중"><span>아직 고민 중</span></label>
-      </div>
-      <label class="f" for="hope">희망 대학·학과</label>
-      <input class="in" id="hope" placeholder="예) ○○대 시각디자인과">
-    </section>
-
-    <section class="card">
-      <h2><i>4</i>현재 성적</h2>
-      <p class="lead">아는 만큼만 적어 주세요. 등급이나 점수 모두 괜찮아요.</p>
-      <div class="grid2">
-        <div><label class="f" for="gko">내신 국어</label><input class="in" id="gko"></div>
-        <div><label class="f" for="gen">내신 영어</label><input class="in" id="gen"></div>
-        <div><label class="f" for="hko">하프모의고사 국어</label><input class="in" id="hko"></div>
-        <div><label class="f" for="hen">하프모의고사 영어</label><input class="in" id="hen"></div>
-      </div>
-    </section>
-
-    <section class="card">
-      <h2><i>5</i>전달하고 싶은 내용</h2>
+      <h2><i>2</i>전달하고 싶은 내용</h2>
       <textarea class="in" id="msg" placeholder="선생님께 하고 싶은 말이나 궁금한 점을 편하게 적어 주세요."></textarea>
     </section>
+
+    <div class="note">
+      <b>12월 21일(월)~24일(목) 주간</b>에 개별 학습 리포트를 전달드립니다.<br>
+      리포트는 하프모의고사 응시 학생에 한해 보내드려요.<br>
+      내신 최종 등급과 합산 점수 등 결과를 학원으로 전달해 주시면 데이터로 정리해 두겠습니다.
+    </div>
 
     <div class="err" id="err" role="alert"></div>
     <button class="btn" id="go">제출하기</button>
@@ -196,15 +169,15 @@ function dayOpt(name, d) { return '<label class="opt day"><input type="radio" na
 function drawClasses() {
   const c = CLASSES[grade];
   if (!c) { $('#koOpts').innerHTML = $('#enOpts').innerHTML = '<p class="lead" style="margin:0">학년을 먼저 골라 주세요.</p>'; return; }
-  $('#koOpts').innerHTML = c.ko.map(d => dayOpt('ko', d)).join('') + '<label class="opt"><input type="radio" name="ko" value="수강 안 함"><span>수강 안 함</span></label>';
-  $('#enOpts').innerHTML = c.en.map(d => dayOpt('en', d)).join('') + '<label class="opt"><input type="radio" name="en" value="수강 안 함"><span>수강 안 함</span></label>';
+  $('#koOpts').innerHTML = c.ko.map(d => dayOpt('ko', d)).join('') + '<label class="opt"><input type="radio" name="ko" value="겨울학기 휴원"><span>겨울학기 휴원</span></label>';
+  $('#enOpts').innerHTML = c.en.map(d => dayOpt('en', d)).join('') + '<label class="opt"><input type="radio" name="en" value="겨울학기 휴원"><span>겨울학기 휴원</span></label>';
 }
 drawClasses();
 const val = n => (document.querySelector('input[name="' + n + '"]:checked') || {}).value || '';
 const vals = n => [...document.querySelectorAll('input[name="' + n + '"]:checked')].map(x => x.value);
 $('#f').addEventListener('change', () => {
   const k = val('ko'), e = val('en');
-  $('#clash').hidden = !(k && k === e && k !== '수강 안 함');
+  $('#clash').hidden = !(k && k === e && k !== '겨울학기 휴원');
 });
 
 $('#f').addEventListener('submit', async ev => {
@@ -213,17 +186,17 @@ $('#f').addEventListener('submit', async ev => {
   const name = P && P.n ? P.n : $('#iName').value.trim();
   if (!name) { err.textContent = '학생 이름을 적어 주세요'; return; }
   if (!grade) { err.textContent = '학년을 골라 주세요'; return; }
-  const ko = val('ko'), en = val('en'), worry = vals('worry').join(', ');
-  if (!ko && !en && !worry) { err.textContent = '수강할 반이나 고민되는 부분을 하나 이상 골라 주세요'; return; }
-  if (ko && ko === en && ko !== '수강 안 함') { err.textContent = '국어와 영어가 같은 요일이에요. 한 과목은 다른 반으로 골라 주세요'; return; }
+  const ko = val('ko'), en = val('en'), worry = '';
+  if (!ko || !en) { err.textContent = '국어와 영어 각각 수강할 반(또는 겨울학기 휴원)을 골라 주세요'; return; }
+  if (ko === en && ko !== '겨울학기 휴원') { err.textContent = '국어와 영어가 같은 요일이에요. 한 과목은 다른 반으로 골라 주세요'; return; }
   const major = [val('major'), $('#majorEtc').value.trim()].filter(Boolean).join(' · ');
-  const data = { action: 'enrollSubmit', sid: P && P.id || '', name, grade, cur: P && P.c || '', major, ko, en, worry, dir: val('dir'), hope: $('#hope').value.trim(),
-    gko: $('#gko').value.trim(), gen: $('#gen').value.trim(), hko: $('#hko').value.trim(), hen: $('#hen').value.trim(), msg: $('#msg').value.trim() };
+  const data = { action: 'enrollSubmit', sid: P && P.id || '', name, grade, cur: P && P.c || '', major, ko, en, worry, dir: '', hope: '',
+    gko: '', gen: '', hko: '', hen: '', msg: $('#msg').value.trim() };
   const b = $('#go'); b.disabled = true; b.textContent = '보내는 중…';
   try {
     const r = await fetch(EXEC, { method: 'POST', body: JSON.stringify(data) }).then(x => x.json());
     if (!r || r.error) throw new Error(r && r.error || '저장하지 못했어요');
-    $('#sum').innerHTML = [['이름', name + ' (' + grade + ')'], ['국어', ko || '-'], ['영어', en || '-'], ['고민', worry || '-'], ['입시 방향', data.dir || '-'], ['희망', data.hope || '-']]
+    $('#sum').innerHTML = [['이름', name + ' (' + grade + ')'], ['국어', ko || '-'], ['영어', en || '-'], ['전달 내용', data.msg || '-']]
       .map(x => '<div><b>' + x[0] + '</b> · ' + esc(x[1]) + '</div>').join('');
     $('#f').hidden = true; $('#done').hidden = false; window.scrollTo(0, 0);
   } catch (e) { err.textContent = (e.message || '저장하지 못했어요') + ' · 잠시 뒤 다시 눌러 주세요'; }
