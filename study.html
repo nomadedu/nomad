@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>노마드 공부 인증</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="노마드">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#2e3566">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<style>
+:root{--navy:#2e3566;--ink:#1f1d2b;--cream:#fbf8f1;--paper:#f3ede1;--beige:#ece3d1;--line:#d8cfbd;--lav:#8b7fd1;--lavbg:#efecfb;--pink:#e06a8a;--pinkbg:#fbe1e8;--green:#5ea86d;--mintbg:#dcefdf;--gold:#f2c14e;--yelbg:#fbeec4;--muted:#7a7488;--ko:#e06a8a;--en:#8b7fd1}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:#efeae0;color:var(--ink);font:14px/1.6 'Galmuri11','Galmuri9',monospace;word-break:keep-all;overflow-wrap:anywhere;padding-bottom:env(safe-area-inset-bottom)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--lav);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;display:flex;align-items:center;gap:10px;border-bottom:3px solid var(--ink)}
+.top a{color:var(--gold);text-decoration:none;font-size:13px;padding:6px 0;min-height:36px;display:flex;align-items:center}
+.top b{font-weight:normal;font-size:15px}
+.top span{margin-left:auto;font-size:12px;opacity:.85}
+.wrap{max-width:520px;margin:0 auto;padding:14px 12px 40px}
+.tabs{display:flex;border:3px solid var(--ink);background:var(--paper);margin-bottom:14px}
+.tabs button{flex:1;border:0;border-right:2px solid var(--ink);background:none;padding:10px 4px;min-height:46px}
+.tabs button:last-child{border-right:0}
+.tabs button[aria-current=true]{background:var(--cream);color:var(--navy)}
+.card{background:var(--cream);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:14px;margin-bottom:16px}
+.card h2{font-size:14px;margin:0 0 10px;font-weight:normal;color:#4a4560}
+.card h2:before{content:"▶ ";color:var(--lav);font-size:11px}
+.btn{background:var(--navy);color:#fff;border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:8px 14px;min-height:46px}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.pink{background:var(--pink)}.btn.lav{background:var(--lav)}.btn.light{background:#fff;color:var(--ink)}
+.btn.big{width:100%;min-height:56px;font-size:16px}
+.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.in{width:100%;background:#fff;border:3px solid var(--ink);border-radius:0;padding:8px 10px;font-size:16px;min-height:44px;-webkit-appearance:none;appearance:none}
+label{display:block;font-size:12px;color:#4a4560;margin:10px 0 4px}
+.muted{color:var(--muted)}.sub{color:var(--muted);font-size:12.5px;margin:8px 0 0;line-height:1.6}
+.pill{display:inline-block;border:2px solid var(--ink);padding:0 5px;font-size:11px;background:#fff;white-space:nowrap;line-height:1.6}
+.pill.ko{background:var(--pinkbg)}.pill.en{background:var(--lavbg)}.pill.g{background:var(--mintbg)}.pill.y{background:var(--yelbg)}.pill.r{background:var(--pink);color:#fff}.pill.lv{background:var(--lavbg)}.pill.off{background:#e4e1ea;color:var(--muted);border-color:#b9b4c4}
+.err{color:#c0405f;font-size:12.5px;min-height:18px;margin-top:6px}
+.empty{color:var(--muted);font-size:12.5px;padding:8px 0;line-height:1.7}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 16px;font-size:13px;z-index:30;max-width:90vw;border:2px solid #fff}
+</style>
+</head>
+<body>
+<header class="top"><a href="./">◀ 데스크로</a><b>공부 인증</b><span id="who"></span></header>
+<div id="toast" hidden role="status"></div>
+
+<style>
+.cam{position:relative;background:#16132a;border:3px solid var(--ink);aspect-ratio:4/3;overflow:hidden}
+.cam video{width:100%;height:100%;object-fit:cover;display:block}
+.cam .msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;color:#d8d3f2;padding:20px;font-size:13px;line-height:1.7}
+.cam .rec{position:absolute;top:10px;left:10px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;padding:2px 8px;border:2px solid #fff}
+.cam .rec:before{content:"● ";color:#ff5a6a}
+.clock{font-family:'GalmuriMono11','Galmuri11',monospace;font-size:44px;text-align:center;line-height:1;margin:16px 0 4px;letter-spacing:1px}
+.clock.run{color:var(--pink)}
+.seg{display:flex;border:3px solid var(--ink)}
+.seg button{flex:1;border:0;background:#fff;padding:9px;min-height:44px}
+.seg button+button{border-left:3px solid var(--ink)}
+.seg button[aria-pressed=true].ko{background:var(--ko);color:#fff}
+.seg button[aria-pressed=true].en{background:var(--en);color:#fff}
+.seg button:disabled{opacity:.6}
+.bar{height:14px;border:2px solid var(--ink);background:#fff}
+.bar i{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--lav) 0 8px,#7a6ec4 8px 10px);width:0}
+#resVid{width:100%;border:3px solid var(--ink);background:#000;display:block;margin-top:10px}
+</style>
+<main class="wrap">
+  <nav class="tabs" id="tabs" hidden>
+    <button data-v="rec" aria-current="true">공부하기</button><button data-v="tasks" aria-current="false">과제 인증</button><button data-v="log" aria-current="false">내 기록</button>
+  </nav>
+
+  <section id="vLogin" class="card" hidden>
+    <h2>노마드 학생 로그인</h2>
+    <form id="lf">
+      <label for="ln">이름</label><input class="in" id="ln" autocomplete="off" required>
+      <label for="lc">학생 코드</label><input class="in" id="lc" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="off" required>
+      <div class="err" id="lerr"></div>
+      <button class="btn big">입장하기 ▶</button>
+    </form>
+  </section>
+
+  <section id="vRec" hidden>
+    <div class="card">
+      <div class="cam"><video id="cam" playsinline muted></video><div class="msg" id="camMsg">카메라를 준비하고 있어요…</div><span class="rec" id="recDot" hidden>기록 중</span></div>
+      <div class="clock" id="clock">0:00:00</div>
+      <p class="sub" style="text-align:center;margin:0" id="clockSub"></p>
+      <label>과목</label>
+      <div class="seg" id="seg"><button class="ko" data-s="국어" aria-pressed="false">국어</button><button class="en" data-s="영어" aria-pressed="true">영어</button></div>
+      <label for="aid">무슨 과제를 하나요? (골라도 되고 안 골라도 돼요)</label>
+      <select class="in" id="aid"></select>
+      <div class="grid2" style="margin-top:14px"><button class="btn pink" id="bStart">▶ 공부 시작</button><button class="btn" id="bEnd" disabled>■ 끝내기</button></div>
+      <div class="row" style="justify-content:center;margin-top:10px"><button class="btn light" id="bFlip" style="min-height:38px;padding:4px 12px;font-size:12.5px">카메라 앞/뒤 바꾸기</button></div>
+      <p class="sub">폰을 세워서 손과 책상이 보이게 두세요. 얼굴은 안 나와도 돼요.<br>4초마다 한 장씩 찍혀서 1시간 공부가 1분 영상이 돼요.<br>공부 중에 다른 앱으로 나가면 자동으로 멈춰요.</p>
+    </div>
+    <div class="card" id="result" hidden>
+      <h2>오늘 공부, 이렇게 남았어요</h2>
+      <p id="resInfo" style="margin:0"></p>
+      <div id="resProg" style="margin-top:10px"><div class="bar"><i id="resBar"></i></div><p class="sub">타임랩스를 만드는 중이에요. 화면을 그대로 두세요.</p></div>
+      <video id="resVid" controls playsinline hidden></video>
+      <div class="grid2" style="margin-top:12px"><button class="btn light" id="bDrop">버리기</button><button class="btn pink" id="bSave" disabled>저장하기</button></div>
+    </div>
+  </section>
+
+  <section id="vTasks" hidden></section>
+  <section id="vLog" hidden></section>
+</main>
+
+<style>
+.task{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:2px dashed var(--line)}
+.task:last-child{border-bottom:0}
+.task .t{flex:1;line-height:1.5}
+.task .t small{display:block;color:var(--muted);font-size:11.5px}
+.task .note{color:#b0602a}
+.thumbs{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.thumbs img{width:76px;height:76px;object-fit:cover;border:2px solid var(--ink)}
+.tl{position:relative;height:30px;border:2px solid var(--ink);background:#fff;margin-top:6px}
+.tl i{position:absolute;top:3px;bottom:3px;min-width:3px}
+.tlx{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);margin-top:3px}
+.wk{display:grid;grid-template-columns:3em minmax(0,1fr) 5em;gap:8px;align-items:center;font-size:12.5px;margin:6px 0}
+.wk .b{height:14px;border:2px solid var(--ink);background:#fff;display:flex;position:relative}
+.wk .b i{display:block;height:100%}
+.wk .b u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);opacity:.4}
+.wk span:last-child{text-align:right}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal .h{font-size:11px;color:var(--muted);text-align:center}
+.cal button{aspect-ratio:1;border:2px solid var(--ink);background:#fff;font-size:12px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.cal button small{font-size:9.5px}
+.cal button[aria-pressed=true]{outline:3px solid var(--gold);outline-offset:-1px}
+.pf{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:2px dashed var(--line)}
+.pf:last-child{border-bottom:0}
+.pf img,.pf .no{width:68px;height:51px;object-fit:cover;border:2px solid var(--ink);flex:none;background:var(--paper)}
+.pf .no{display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--muted)}
+.pf .t{flex:1;font-size:13px;line-height:1.5}
+.pf .t small{display:block;color:var(--muted);font-size:11.5px}
+.pf a{font-size:12px;color:var(--navy);white-space:nowrap}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tile{background:var(--beige);border:3px solid var(--ink);padding:8px 4px;text-align:center}
+.tile em{display:inline-block;font-style:normal;font-size:10.5px;border:2px solid var(--ink);background:#fff;padding:0 4px}
+.tile b{display:block;font-weight:normal;font-size:16px;margin-top:4px}
+</style>
+
+<script>
+{
+const EXEC = 'https://script.google.com/macros/s/AKfycbz-KSwwZZKMhBM85xiqYS02WHcYMd2VMQbWnwGnSYIm7HfA_bIgBl_wV9OJKTA8_pv0KA/exec';
+const GOAL_DEF = 120, SHOT_MS = 4000, FPS = 15, MAX_FRAMES = 1800, W = 480, H = 360;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const pad = n => String(n).padStart(2, '0');
+const kst = ms => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(ms));
+const hm = m => { m = Math.round(m || 0); const h = Math.floor(m / 60), r = m % 60; return h ? h + '시간' + (r ? ' ' + r + '분' : '') : r + '분'; };
+const clockStr = ms => { const s = Math.floor(ms / 1000); return Math.floor(s / 3600) + ':' + pad(Math.floor(s / 60) % 60) + ':' + pad(s % 60); };
+const mdS = s => { const p = String(s || '').slice(5, 10).split('-'); return p.length < 2 ? '' : Number(p[0]) + '/' + Number(p[1]); };
+const tm = s => String(s || '').slice(11, 16);
+const addDay = (s, n) => { const d = new Date(s + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+const WD = ['일', '월', '화', '수', '목', '금', '토'];
+const wdOf = s => WD[new Date(s + 'T00:00:00Z').getUTCDay()];
+const thumb = (id, w) => 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(id) + '&sz=w' + (w || 300);
+const view = id => 'https://drive.google.com/file/d/' + encodeURIComponent(id) + '/view';
+const LABEL = { photo: '풀이 사진', timelapse: '타임랩스', both: '사진+타임랩스' };
+const STC = { '완료': 'g', '확인 대기': 'lv', '다시 제출': 'y', '미이행': 'r', '미제출': 'off' };
+const pill = s => '<span class="pill ' + (STC[s] || '') + '">' + esc(s) + '</span>';
+const sjPill = s => s ? '<span class="pill ' + (s === '국어' ? 'ko' : 'en') + '">' + esc(s) + '</span>' : '';
+
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => t.hidden = true, 2600); }
+function getSess() { try { const v = JSON.parse(localStorage.getItem('nd_student')); return v && v.sid ? v : null; } catch (e) { return null; } }
+function setSess(v) { try { if (v) localStorage.setItem('nd_student', JSON.stringify(v)); else localStorage.removeItem('nd_student'); } catch (e) {} }
+async function post(action, payload) {
+  let r;
+  try { r = await fetch(EXEC, { method: 'POST', body: JSON.stringify(Object.assign({ action }, payload || {})) }); }
+  catch (e) { throw new Error('인터넷 연결을 확인해 주세요'); }
+  let j; try { j = await r.json(); } catch (e) { throw new Error('서버 응답이 이상해요. 잠시 뒤 다시 해 주세요'); }
+  if (j && j.error) throw new Error(j.error);
+  return j;
+}
+const b64 = blob => new Promise(r => { const f = new FileReader(); f.onload = () => r(String(f.result).split(',')[1]); f.readAsDataURL(blob); });
+
+const S = { sess: null, home: null, view: 'rec', taskOpen: '', day: '' };
+
+// ---------- 화면 전환 ----------
+function show(v) {
+  S.view = v;
+  $('#tabs').hidden = false;
+  [...$('#tabs').children].forEach(b => b.setAttribute('aria-current', String(b.dataset.v === v)));
+  $('#vRec').hidden = v !== 'rec'; $('#vTasks').hidden = v !== 'tasks'; $('#vLog').hidden = v !== 'log';
+  if (v === 'rec') prepRec(); else if (!rec.on) stopCam();
+  if (v === 'tasks') drawTasks();
+  if (v === 'log') drawLog();
+  window.scrollTo(0, 0);
+}
+$('#tabs').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) { history.replaceState(null, '', '#' + b.dataset.v); show(b.dataset.v); } });
+function route() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (h.startsWith('rec-')) { setSubj(h === 'rec-ko' ? '국어' : '영어'); show('rec'); }
+  else if (h.startsWith('task-')) { S.taskOpen = h.slice(5); show('tasks'); }
+  else if (h === 'tasks' || h === 'log') show(h);
+  else show('rec');
+}
+
+// ---------- 로그인 ----------
+$('#lf').addEventListener('submit', async e => {
+  e.preventDefault(); const b = e.target.querySelector('button'); b.disabled = true; $('#lerr').textContent = '';
+  try { const r = await post('studentLogin', { name: $('#ln').value.trim(), code: $('#lc').value.trim() }); S.sess = r; setSess(r); await boot(); }
+  catch (er) { $('#lerr').textContent = er.message; }
+  b.disabled = false;
+});
+async function refresh() { S.home = await post('studyHome', S.sess); $('#who').textContent = S.home.student.name; }
+async function boot() {
+  S.sess = getSess();
+  if (!S.sess) { $('#vLogin').hidden = false; return; }
+  $('#vLogin').hidden = true;
+  try { await refresh(); }
+  catch (e) {
+    if (/로그인/.test(e.message)) { setSess(null); S.sess = null; $('#vLogin').hidden = false; $('#lerr').textContent = '다시 로그인해 주세요'; return; }
+    toast(e.message); return;
+  }
+  route();
+}
+window.addEventListener('hashchange', () => { if (S.home && !rec.on) route(); });
+
+// ---------- 타임랩스 ----------
+const rec = { on: false, paused: false, subj: '영어', aid: '', startAt: 0, elapsed: 0, last: 0, lastShot: 0, frames: [], away: 0, stream: null, facing: 'environment', camOk: false, tick: null, lock: null };
+const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d');
+function setSubj(s) { rec.subj = s; [...$('#seg').children].forEach(b => b.setAttribute('aria-pressed', String(b.dataset.s === s))); }
+$('#seg').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (b && !rec.on) setSubj(b.dataset.s); });
+$('#aid').addEventListener('change', e => { rec.aid = e.target.value; const t = (S.home.tasks || []).find(x => x.id === rec.aid); if (t && t.subj) setSubj(t.subj); });
+async function startCam() {
+  stopCam();
+  try {
+    rec.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: rec.facing, width: { ideal: 640 }, height: { ideal: 480 } }, audio: false });
+    const v = $('#cam'); v.srcObject = rec.stream; await v.play(); rec.camOk = true; $('#camMsg').hidden = true;
+  } catch (e) {
+    rec.camOk = false; $('#camMsg').hidden = false;
+    $('#camMsg').innerHTML = '카메라를 쓸 수 없어요.<br>주소창 옆 설정에서 카메라를 허용해 주세요.<br>허용하지 않으면 영상 없이 시간만 기록돼요.';
+  }
+}
+function stopCam() { if (rec.stream) { rec.stream.getTracks().forEach(t => t.stop()); rec.stream = null; } }
+function todayMin() { const d = (S.home.days || {})[S.home.today] || { ko: 0, en: 0 }; return d.ko + d.en; }
+function prepRec() {
+  if (!rec.on) {
+    const ts = (S.home.tasks || []).filter(t => t.proof !== 'photo' && t.state !== '완료' && t.state !== '확인 대기');
+    $('#aid').innerHTML = '<option value="">과제 없이 공부</option>' + ts.map(t => '<option value="' + esc(t.id) + '">' + esc((t.subj ? t.subj + ' · ' : '') + t.title) + '</option>').join('');
+    if (!rec.stream && $('#result').hidden) startCam();
+  }
+  $('#clockSub').textContent = '오늘 ' + hm(todayMin()) + ' 공부함 · 목표 ' + hm(S.home.student.goal || GOAL_DEF);
+}
+function drawFrame() {
+  const v = $('#cam');
+  if (rec.camOk && v.videoWidth) { const k = Math.max(W / v.videoWidth, H / v.videoHeight), w = v.videoWidth * k, h = v.videoHeight * k; g.drawImage(v, (W - w) / 2, (H - h) / 2, w, h); }
+  else { g.fillStyle = '#2e3566'; g.fillRect(0, 0, W, H); g.fillStyle = '#fbf8f1'; g.font = '16px Galmuri11, sans-serif'; g.textAlign = 'center'; g.fillText('카메라 없이 기록 중', W / 2, H / 2); g.textAlign = 'left'; }
+  const d = new Date();
+  g.fillStyle = 'rgba(31,29,43,.8)'; g.fillRect(0, H - 34, W, 34);
+  g.fillStyle = '#fff'; g.font = '14px Galmuri11, sans-serif'; g.textBaseline = 'middle';
+  g.textAlign = 'left'; g.fillText('노마드 · ' + S.home.student.name + ' · ' + rec.subj, 10, H - 17);
+  g.textAlign = 'right'; g.fillText(kst(d).replace(/-/g, '.') + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + '  경과 ' + clockStr(rec.elapsed), W - 10, H - 17);
+  g.textAlign = 'left';
+}
+function shot() { drawFrame(); cv.toBlob(b => b && rec.frames.push(b), 'image/jpeg', .62); rec.lastShot = Date.now(); }
+function tick() {
+  if (!rec.on || rec.paused) return;
+  const n = Date.now(); rec.elapsed += n - rec.last; rec.last = n;
+  $('#clock').textContent = clockStr(rec.elapsed);
+  if (n - rec.lastShot >= SHOT_MS) shot();
+}
+async function wake() { try { rec.lock = await navigator.wakeLock?.request('screen'); } catch (e) {} }
+function setBtns() {
+  $('#bStart').textContent = !rec.on ? '▶ 공부 시작' : rec.paused ? '▶ 다시 시작' : 'Ⅱ 잠깐 멈춤';
+  $('#bStart').className = 'btn ' + (rec.on && !rec.paused ? 'light' : 'pink');
+  $('#bEnd').disabled = !rec.on; $('#recDot').hidden = !(rec.on && !rec.paused);
+  $('#clock').classList.toggle('run', rec.on && !rec.paused);
+  [...$('#seg').children].forEach(b => b.disabled = rec.on); $('#aid').disabled = rec.on;
+}
+$('#bStart').addEventListener('click', () => {
+  if (!rec.on) { Object.assign(rec, { on: true, paused: false, startAt: Date.now(), elapsed: 0, last: Date.now(), frames: [], away: 0, aid: $('#aid').value }); shot(); rec.tick = setInterval(tick, 500); wake(); $('#result').hidden = true; toast(rec.subj + ' 공부 시작! 얍!'); }
+  else if (rec.paused) { rec.paused = false; rec.last = Date.now(); wake(); }
+  else { tick(); rec.paused = true; }
+  setBtns();
+});
+$('#bFlip').addEventListener('click', () => { rec.facing = rec.facing === 'user' ? 'environment' : 'user'; startCam(); });
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && rec.on && !rec.paused) { tick(); rec.paused = true; rec.away++; setBtns(); }
+  else if (!document.hidden && rec.on && rec.paused) toast('앱을 나가서 멈췄어요. 다시 시작을 눌러 주세요');
+});
+window.addEventListener('beforeunload', e => { if (rec.on || built) { e.preventDefault(); e.returnValue = ''; } });
+
+let built = null;
+$('#bEnd').addEventListener('click', async () => {
+  if (!rec.on) return;
+  tick(); clearInterval(rec.tick); shot(); rec.on = false; rec.paused = false; try { rec.lock?.release(); } catch (e) {}
+  setBtns(); await new Promise(r => setTimeout(r, 250));
+  const mins = Math.round(rec.elapsed / 60000);
+  built = { subj: rec.subj, aid: rec.aid, start: rec.startAt, end: Date.now(), minutes: mins, away: rec.away, blob: null, thumb: null };
+  $('#result').hidden = false; $('#resVid').hidden = true; $('#resProg').hidden = false; $('#bSave').disabled = true; $('#resBar').style.width = '0';
+  $('#resInfo').textContent = rec.subj + ' ' + hm(mins) + ' · ' + new Date(built.start).toTimeString().slice(0, 5) + '–' + new Date(built.end).toTimeString().slice(0, 5) + (rec.away ? ' · 중간에 앱을 나간 횟수 ' + rec.away + '번' : '');
+  $('#result').scrollIntoView({ behavior: 'smooth' });
+  if (mins < 1) { $('#resProg').hidden = true; $('#resInfo').textContent += ' · 1분이 안 돼서 저장되지 않아요'; return; }
+  stopCam();
+  try { built.blob = rec.camOk ? await buildVideo(rec.frames, p => $('#resBar').style.width = Math.round(p * 100) + '%') : null; } catch (e) { built.blob = null; }
+  built.thumb = rec.frames[Math.floor(rec.frames.length / 2)] || null;
+  $('#resProg').hidden = true;
+  if (built.blob) { const v = $('#resVid'); v.src = URL.createObjectURL(built.blob); v.hidden = false; }
+  else $('#resInfo').textContent += ' · 영상 없이 시간만 저장돼요';
+  $('#bSave').disabled = false;
+});
+async function buildVideo(frames, onp) {
+  if (!frames.length || !window.MediaRecorder) return null;
+  const mime = ['video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'].find(t => MediaRecorder.isTypeSupported(t));
+  if (!mime) return null;
+  const step = Math.ceil(frames.length / MAX_FRAMES), list = frames.filter((_, i) => i % step === 0);
+  const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+  const first = await createImageBitmap(list[0]); x.drawImage(first, 0, 0);
+  const stream = c.captureStream(FPS), mr = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 600000 }), chunks = [];
+  mr.ondataavailable = e => e.data.size && chunks.push(e.data);
+  const done = new Promise(r => mr.onstop = r); mr.start(1000);
+  const per = list.length < FPS * 3 ? 400 : Math.round(1000 / FPS);
+  for (let i = 0; i < list.length; i++) { const b = await createImageBitmap(list[i]); x.drawImage(b, 0, 0); b.close?.(); onp(i / list.length); await new Promise(r => setTimeout(r, per)); }
+  await new Promise(r => setTimeout(r, 400)); mr.stop(); await done; stream.getTracks().forEach(t => t.stop()); onp(1);
+  return new Blob(chunks, { type: mime.split(';')[0] });
+}
+$('#bDrop').addEventListener('click', () => { built = null; rec.frames = []; $('#result').hidden = true; $('#clock').textContent = '0:00:00'; startCam(); });
+$('#bSave').addEventListener('click', async () => {
+  if (!built || built.minutes < 1) return;
+  const b = $('#bSave'); b.disabled = true; b.textContent = '올리는 중…';
+  try {
+    const p = Object.assign({}, S.sess, { subj: built.subj, taskId: built.aid, start: built.start, end: built.end, minutes: built.minutes, away: built.away });
+    if (built.blob) { p.video = await b64(built.blob); p.mime = built.blob.type; }
+    if (built.thumb && built.blob) p.thumb = await b64(built.thumb);
+    const r = await post('saveProof', p);
+    S.home = r; const aid = built.aid; built = null; rec.frames = [];
+    $('#result').hidden = true; $('#clock').textContent = '0:00:00';
+    toast('저장했어요! 오늘 ' + hm(todayMin()) + ' 공부했어요 💖');
+    const t = aid && (S.home.tasks || []).find(x => x.id === aid);
+    if (t && t.state !== '확인 대기' && t.state !== '완료') { S.taskOpen = aid; S.justSaved = r.savedId; history.replaceState(null, '', '#tasks'); show('tasks'); }
+    else { history.replaceState(null, '', '#log'); show('log'); }
+  } catch (e) { toast('저장하지 못했어요: ' + e.message); }
+  b.disabled = false; b.textContent = '저장하기';
+});
+
+// ---------- 과제 인증 ----------
+let photos = [];
+function drawTasks() {
+  const ts = S.home.tasks || [], el = $('#vTasks');
+  el.innerHTML = '<div class="card"><h2>인증할 과제</h2>' + (ts.length ? ts.map(t => {
+    const can = t.state !== '완료' && t.state !== '확인 대기';
+    return '<div class="task"><div class="t">' + sjPill(t.subj) + ' ' + esc(t.title) + '<small>' + (t.due ? mdS(t.due) + ' 마감 · ' : '') + LABEL[t.proof] + ' 인증</small>' + (t.note ? '<small class="note">쌤: ' + esc(t.note) + '</small>' : '') + '</div>' + pill(t.state) +
+      (can ? '<button class="btn lav" style="min-height:38px;padding:4px 10px" data-open="' + esc(t.id) + '">인증</button>' : '') + '</div>' + (S.taskOpen === t.id && can ? formHTML(t) : '');
+  }).join('') : '<div class="empty">인증할 과제가 없어요. 선생님이 인증 과제를 내면 여기 떠요.</div>') + '</div>' +
+    '<p class="sub">풀이한 시험지는 채점까지 해서 찍어 주세요. 선생님이 확인하면 완료로 바뀌어요.</p>';
+  el.querySelectorAll('[data-open]').forEach(b => b.onclick = () => { S.taskOpen = S.taskOpen === b.dataset.open ? '' : b.dataset.open; photos = []; drawTasks(); });
+  const f = el.querySelector('#tf'); if (!f) return;
+  const t = ts.find(x => x.id === S.taskOpen), ph = f.querySelector('#ph');
+  if (ph) ph.onchange = () => { photos = [...ph.files].slice(0, 4); f.querySelector('#prev').innerHTML = photos.map(x => '<img src="' + URL.createObjectURL(x) + '" alt="">').join(''); };
+  f.onsubmit = async e => {
+    e.preventDefault();
+    const pid = f.querySelector('#pp')?.value || '', err = f.querySelector('.err'), btn = f.querySelector('button[type=submit]');
+    if (t.proof !== 'timelapse' && !photos.length) { err.textContent = '풀이 사진을 한 장 이상 올려 주세요'; return; }
+    if (t.proof !== 'photo' && !pid) { err.textContent = '연결할 타임랩스를 골라 주세요'; return; }
+    btn.disabled = true; btn.textContent = '올리는 중…';
+    try {
+      const imgs = []; for (const x of photos) imgs.push(await b64(await shrink(x)));
+      S.home = await post('submitTask', Object.assign({}, S.sess, { taskId: t.id, photos: imgs, proofId: pid }));
+      S.taskOpen = ''; photos = []; toast('제출했어요! 선생님이 확인하면 완료돼요 : )'); drawTasks();
+    } catch (er) { err.textContent = er.message; btn.disabled = false; btn.textContent = '제출하기'; }
+  };
+}
+function formHTML(t) {
+  const since = addDay(S.home.today, -3), ps = (S.home.proofs || []).filter(p => p.date >= since).sort((a, b) => a.end < b.end ? 1 : -1);
+  return '<form id="tf" style="padding:4px 0 12px">' +
+    (t.proof !== 'timelapse' ? '<label for="ph">풀이 사진 (최대 4장)</label><input class="in" id="ph" type="file" accept="image/*" multiple><div class="thumbs" id="prev"></div>' : '') +
+    (t.proof !== 'photo' ? '<label for="pp">타임랩스 연결</label><select class="in" id="pp"><option value="">' + (ps.length ? '고르기' : '최근 3일 타임랩스가 없어요') + '</option>' +
+      ps.map(p => '<option value="' + esc(p.id) + '"' + (p.id === S.justSaved ? ' selected' : '') + '>' + mdS(p.date) + ' ' + tm(p.start) + ' · ' + esc(p.subj) + ' ' + hm(p.min) + '</option>').join('') + '</select>' : '') +
+    '<div class="err"></div><button type="submit" class="btn pink big">제출하기</button></form>';
+}
+async function shrink(file, max = 1400) {
+  const bm = await createImageBitmap(file), k = Math.min(1, max / Math.max(bm.width, bm.height));
+  const c = document.createElement('canvas'); c.width = Math.round(bm.width * k); c.height = Math.round(bm.height * k);
+  c.getContext('2d').drawImage(bm, 0, 0, c.width, c.height);
+  return new Promise(r => c.toBlob(r, 'image/jpeg', .8));
+}
+
+// ---------- 내 기록 ----------
+function timeline(day) {
+  const ps = (S.home.proofs || []).filter(p => p.date === day && p.start && p.end);
+  const toMin = s => { const h = Number(s.slice(11, 13)), m = Number(s.slice(14, 16)); return (h < 6 ? h + 24 : h) * 60 + m; };
+  const bars = ps.map(p => { const a = toMin(p.start), b = Math.max(a + 1, toMin(p.end)), l = Math.max(0, (a - 360) / 1200 * 100), w = Math.min(100 - l, (b - a) / 1200 * 100);
+    return '<i title="' + esc(p.subj + ' ' + tm(p.start) + '–' + tm(p.end)) + '" style="left:' + l.toFixed(2) + '%;width:' + w.toFixed(2) + '%;background:' + (p.subj === '국어' ? 'var(--ko)' : 'var(--en)') + '"></i>'; }).join('');
+  return '<div class="tl">' + bars + '</div><div class="tlx"><span>6시</span><span>10시</span><span>14시</span><span>18시</span><span>22시</span><span>2시</span></div>';
+}
+function drawLog() {
+  const h = S.home, today = h.today, goal = h.student.goal || GOAL_DEF, days = h.days || {};
+  if (!S.day) S.day = today;
+  const dt = new Date(today + 'T00:00:00Z'), ws = addDay(today, -((dt.getUTCDay() + 6) % 7));
+  const wk = [...Array(7)].map((_, i) => addDay(ws, i)), mins = wk.map(d => days[d] || { ko: 0, en: 0 }), mx = Math.max(goal, ...mins.map(m => m.ko + m.en));
+  const y = Number(today.slice(0, 4)), mo = Number(today.slice(5, 7)), last = new Date(Date.UTC(y, mo, 0)).getUTCDate(), first = new Date(Date.UTC(y, mo - 1, 1)).getUTCDay();
+  let cal = ['월', '화', '수', '목', '금', '토', '일'].map(x => '<div class="h">' + x + '</div>').join('') + '<div></div>'.repeat((first + 6) % 7), mt = 0, md = 0;
+  for (let i = 1; i <= last; i++) {
+    const k = today.slice(0, 8) + pad(i), m = (days[k] || { ko: 0, en: 0 }), t = m.ko + m.en; mt += t; if (t) md++;
+    const bg = !t ? '#fff' : t >= goal ? 'var(--lav)' : t >= goal / 2 ? '#c9c1ef' : 'var(--lavbg)';
+    cal += '<button data-day="' + k + '" aria-pressed="' + (S.day === k) + '" style="background:' + bg + (t >= goal ? ';color:#fff' : '') + '">' + i + (t ? '<small>' + (t >= 60 ? Math.floor(t / 6) / 10 + 'h' : t + 'm') + '</small>' : '') + '</button>';
+  }
+  const dp = (h.proofs || []).filter(p => p.date === S.day).sort((a, b) => a.start < b.start ? -1 : 1), dm = days[S.day] || { ko: 0, en: 0 };
+  const rw = h.rate.week, rm = h.rate.month;
+  $('#vLog').innerHTML =
+    '<div class="card"><h2>이번 주</h2><div class="tiles"><div class="tile"><em>공부 시간</em><b>' + hm(h.rank.week) + '</b></div><div class="tile"><em>내 순위</em><b>' + h.rank.rank + '위</b><small class="muted" style="font-size:11px">/ ' + h.rank.total + '명</small></div><div class="tile"><em>과제 이행</em><b>' + (rw.pct == null ? '-' : rw.pct + '%') + '</b></div></div>' +
+    wk.map((d, i) => '<div class="wk"><span>' + wdOf(d) + ' ' + Number(d.slice(8)) + '</span><div class="b"><i style="width:' + (mins[i].ko / mx * 100) + '%;background:var(--ko)"></i><i style="width:' + (mins[i].en / mx * 100) + '%;background:var(--en)"></i><u style="left:' + (goal / mx * 100) + '%"></u></div><span>' + (mins[i].ko + mins[i].en ? hm(mins[i].ko + mins[i].en) : '-') + '</span></div>').join('') +
+    '<p class="sub">세로선은 하루 목표 ' + hm(goal) + '이에요. 이번 달 과제 이행 ' + (rm.pct == null ? '-' : rm.pct + '% (' + rm.done + '/' + rm.total + ')') + '</p></div>' +
+    '<div class="card"><h2>' + mo + '월 · ' + hm(mt) + ' · ' + md + '일 공부</h2><div class="cal">' + cal + '</div></div>' +
+    '<div class="card"><h2>' + mdS(S.day) + ' (' + wdOf(S.day) + ') · ' + hm(dm.ko + dm.en) + '</h2>' + timeline(S.day) +
+    '<div style="margin-top:8px">' + (dp.length ? dp.map(p => '<div class="pf">' + (p.thumbId ? '<img src="' + thumb(p.thumbId, 200) + '" alt="">' : '<span class="no">영상 없음</span>') +
+      '<div class="t">' + sjPill(p.subj) + ' ' + hm(p.min) + '<small>' + tm(p.start) + '–' + tm(p.end) + (p.away ? ' · 앱 나감 ' + p.away + '번' : '') + '</small></div>' + (p.videoId ? '<a href="' + view(p.videoId) + '" target="_blank" rel="noopener">영상 ▶</a>' : '') + '</div>').join('')
+      : '<div class="empty">이날은 타임랩스 기록이 없어요.' + (dm.ko + dm.en ? ' (타이머 기록 ' + hm(dm.ko + dm.en) + ')' : '') + '</div>') + '</div></div>';
+  $('#vLog').querySelectorAll('[data-day]').forEach(b => b.onclick = () => { S.day = b.dataset.day; drawLog(); });
+}
+
+boot();
+}
+</script>
+</body>
+</html>
