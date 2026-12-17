@@ -34,6 +34,8 @@ window.addEventListener('message', function (e) {
       var o = {};
       for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf('nd_') === 0) o[k] = localStorage.getItem(k); }
       e.source.postMessage({ nd: 'dump', data: o }, e.origin);
+    } else if (d.nd === 'go' && typeof d.to === 'string' && /^study\.html(#[A-Za-z0-9_\-]*)?$/.test(d.to)) {
+      location.href = d.to;
     } else if (d.nd === 'set' && typeof d.k === 'string' && d.k.indexOf('nd_') === 0 && d.k.length < 60) {
       if (d.v == null) localStorage.removeItem(d.k); else localStorage.setItem(d.k, String(d.v).slice(0, 4000));
     }
