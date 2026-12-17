@@ -318,7 +318,7 @@ async function buildVideo(frames, onp) {
   const step = Math.ceil(frames.length / MAX_FRAMES), list = frames.filter((_, i) => i % step === 0);
   const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
   const first = await createImageBitmap(list[0]); x.drawImage(first, 0, 0);
-  const stream = c.captureStream(FPS), mr = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 600000 }), chunks = [];
+  const stream = c.captureStream(FPS), mr = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 300000 }), chunks = [];
   mr.ondataavailable = e => e.data.size && chunks.push(e.data);
   const done = new Promise(r => mr.onstop = r); mr.start(1000);
   const per = list.length < FPS * 3 ? 400 : Math.round(1000 / FPS);
