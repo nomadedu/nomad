@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>노마드 2027 대전예고 신입생 수강 확인서</title>
-<meta name="theme-color" content="#1f1d2b">
+<title>노마드 대전예고 예비고1 1–2월 수강 확인서</title>
+<meta name="theme-color" content="#16825d">
 <link rel="icon" type="image/png" href="icon-32.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
 <style>
-:root{--ink:#1c1b22;--mut:#6c6a75;--line:#dedbe3;--bg:#f6f4f0;--card:#fff;--blue:#2457c5;--bluebg:#e9effc;--org:#e8742a;--orgbg:#fdf0e6}
+:root{--ink:#1c1b22;--mut:#6c6a75;--line:#dedbe3;--bg:#f6f4f0;--card:#fff;--blue:#2457c5;--bluebg:#e9effc;--org:#16825d;--orgbg:#e5f4ed}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.6 Pretendard,"Apple SD Gothic Neo",system-ui,sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased}
@@ -87,7 +87,7 @@ footer{text-align:center;color:var(--mut);font-size:12.5px;margin-top:22px}
 <div class="wrap">
   <header>
     <div class="ac">노마드국어영어학원 · 2027 대전예고 신입생</div>
-    <h1><small>예비고1 · 1–2월</small>수강 확인서</h1>
+    <h1><small>대전예고 예비고1</small>1–2월 수강 확인서</h1>
   </header>
   <div class="band">
     <div><b>개강</b><span>1월 5일(화)부터</span></div>
@@ -128,10 +128,11 @@ footer{text-align:center;color:var(--mut);font-size:12.5px;margin-top:22px}
 
     <section class="card">
       <h2><i>3</i>수강할 반</h2>
-      <p class="lead">과목별로 들을 반을 골라 주세요. 모든 정규 수업은 오후 5–8시예요.</p>
+      <p class="lead">수강할 과목의 반을 골라 주세요. 모든 정규 수업은 오후 5–8시예요.</p>
       <div class="subj ko"><h3>국어</h3><div class="opts" id="koOpts"></div></div>
       <div class="subj en"><h3>영어</h3><div class="opts" id="enOpts"></div>
         <p class="lvl">영어 화요일반은 수준별로 나눠 진행해요.<br>A반(기본 다지기) · B반(심화) 배정은 학원에서 따로 안내드려요.</p></div>
+      <p class="lead" style="margin:10px 0 0;font-size:13px">한 과목만 수강하면 그 과목 반만 골라 주세요. (고른 반을 다시 누르면 선택이 풀려요)</p>
       <p class="tip">오후 3–5시에 학원에서 개인 자습하고 피드백 받는 것을 추천해요.</p>
     </section>
 
@@ -190,20 +191,26 @@ if (P && P.n) {
 }
 $('#majorOpts').innerHTML = MAJORS.map(m => '<label class="opt"><input type="radio" name="major" value="' + m + '"' + (P && P.m === m ? ' checked' : '') + '><span>' + m + '</span></label>').join('');
 
-function off() { return val('kind') === '신규생' ? ['수강 안 함', '이번엔 이 과목은 듣지 않아요'] : ['겨울학기 휴원', '1–2월 수업 쉬어요']; }
 function dayOpt(name, d) { return '<label class="opt day"><input type="radio" name="' + name + '" value="' + d[0] + '요일반"><span>' + d[0] + '요일반 <small>' + d[1] + '(' + d[0] + ') 개강 · 5–8시</small></span></label>'; }
 function draw() {
-  const kind = val('kind'), o = off(), ko = val('ko'), en = val('en');
+  const kind = val('kind'), ko = val('ko'), en = val('en');
   $('#newOnly').hidden = kind !== '신규생';
   $('#noteOld').hidden = kind !== '재원생';
   $('#noteNew').hidden = kind !== '신규생';
-  const offOpt = n => '<label class="opt"><input type="radio" name="' + n + '" value="' + o[0] + '"><span>' + o[0] + ' <small>' + o[1] + '</small></span></label>';
-  $('#koOpts').innerHTML = KO.map(d => dayOpt('ko', d)).join('') + offOpt('ko');
-  $('#enOpts').innerHTML = EN.map(d => dayOpt('en', d)).join('') + offOpt('en');
-  [['ko', ko], ['en', en]].forEach(([n, v]) => { if (!v || /휴원|안 함/.test(v)) return; const x = document.querySelector('input[name="' + n + '"][value="' + v + '"]'); if (x) x.checked = true; });
+  $('#koOpts').innerHTML = KO.map(d => dayOpt('ko', d)).join('');
+  $('#enOpts').innerHTML = EN.map(d => dayOpt('en', d)).join('');
+  [['ko', ko], ['en', en]].forEach(([n, v]) => { if (!v) return; const x = document.querySelector('input[name="' + n + '"][value="' + v + '"]'); if (x) x.checked = true; });
 }
 draw();
 $('#kindOpts').addEventListener('change', draw);
+// 한 과목만 듣는 경우: 고른 반을 한 번 더 누르면 선택이 풀려요
+['#koOpts', '#enOpts'].forEach(sel => {
+  let last = '';
+  $(sel).addEventListener('click', e => {
+    const x = e.target.closest('label') && e.target.closest('label').querySelector('input'); if (!x) return;
+    if (last === x.value && x.checked) { e.preventDefault(); x.checked = false; last = ''; } else { setTimeout(() => { last = x.checked ? x.value : ''; }); }
+  });
+});
 
 $('#f').addEventListener('submit', async ev => {
   ev.preventDefault();
@@ -213,8 +220,7 @@ $('#f').addEventListener('submit', async ev => {
   const name = P && P.n ? P.n : $('#iName').value.trim();
   if (!name) { err.textContent = '학생 이름을 적어 주세요'; return; }
   const ko = val('ko'), en = val('en');
-  if (!ko || !en) { err.textContent = '국어와 영어 각각 수강할 반을 골라 주세요'; return; }
-  if (/휴원|안 함/.test(ko) && /휴원|안 함/.test(en) && kind === '신규생') { err.textContent = '국어나 영어 중 한 과목 이상 골라 주세요'; return; }
+  if (!ko && !en) { err.textContent = '수강할 반을 골라 주세요'; return; }
   const major = [val('major'), $('#majorEtc').value.trim()].filter(Boolean).join(' · ');
   const mid = kind === '신규생' ? $('#iMid').value.trim() : '';
   const tel = kind === '신규생' ? $('#iTel').value.trim() : '';
@@ -225,7 +231,7 @@ $('#f').addEventListener('submit', async ev => {
   try {
     const r = await fetch(EXEC, { method: 'POST', body: JSON.stringify(data) }).then(x => x.json());
     if (!r || r.error) throw new Error(r && r.error || '저장하지 못했어요');
-    $('#sum').innerHTML = [['이름', name + ' (예비고1 · ' + kind + ')'], ['국어', ko], ['영어', en], ['전달 내용', data.msg || '-']]
+    $('#sum').innerHTML = [['이름', name + ' (예비고1 · ' + kind + ')'], ['국어', ko || '-'], ['영어', en || '-'], ['전달 내용', data.msg || '-']]
       .map(x => '<div><b>' + x[0] + '</b> · ' + esc(x[1]) + '</div>').join('');
     $('#f').hidden = true; $('#done').hidden = false; window.scrollTo(0, 0);
   } catch (e) { err.textContent = (e.message || '저장하지 못했어요') + ' · 잠시 뒤 다시 눌러 주세요'; }
