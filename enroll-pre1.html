@@ -79,6 +79,13 @@ textarea.in{min-height:96px;resize:vertical}
 .kind .opt span{height:100%;min-height:104px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:14px 10px;font-size:clamp(21px,6vw,26px);font-weight:800;letter-spacing:-.02em;border-width:2px}
 .kind .opt span small{display:block;font-size:13.5px;font-weight:500;letter-spacing:0;margin-top:4px;opacity:.85}
 .kind .opt input:checked+span{border-color:var(--org);background:var(--org);color:#fff}
+.full span{background:#fff5f5!important;border-color:#e03131!important;color:#9aa0a6!important;cursor:not-allowed}
+.full .tag{display:inline-block;align-self:flex-start;margin-top:4px!important;background:#e03131;color:#fff;font-size:13px;font-weight:800;border-radius:3px;padding:2px 8px;margin-left:6px;vertical-align:1px;letter-spacing:-.01em}
+.full small{color:#e03131!important;opacity:1!important;font-weight:700!important}
+.goal{display:grid;grid-template-columns:40px 1fr;gap:8px 10px;align-items:center;margin-top:8px}
+.goal>b{font-size:15px}
+.goal .opts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.goal .opt span{min-height:40px;padding:7px 2px;font-size:14px;text-align:center;display:flex;align-items:center;justify-content:center;white-space:nowrap}
 .lvl{font-size:13.5px;color:var(--blue);font-weight:600;margin:8px 0 0;line-height:1.6}
 footer{text-align:center;color:var(--mut);font-size:12.5px;margin-top:22px}
 </style>
@@ -137,14 +144,23 @@ footer{text-align:center;color:var(--mut);font-size:12.5px;margin-top:22px}
     </section>
 
     <section class="card">
-      <h2><i>4</i>전달하고 싶은 내용</h2>
+      <h2><i>4</i>나의 목표</h2>
+      <p class="lead">1–2월 8주 동안 함께 세울 목표예요. 지금 생각하는 만큼 골라 주세요.</p>
+      <label class="f" style="margin-top:4px">3월 모의고사 목표 등급</label>
+      <div class="goal" id="goalMock"></div>
+      <label class="f">1학기 내신 목표</label>
+      <div class="goal" id="goalNs"></div>
+    </section>
+
+    <section class="card">
+      <h2><i>5</i>전달하고 싶은 내용</h2>
       <textarea class="in" id="msg" placeholder="선생님께 하고 싶은 말이나 궁금한 점을 편하게 적어 주세요."></textarea>
     </section>
 
     <div class="note">
-      <p><b>1–2월 8주 과정</b>은<br>3월 모의고사 개별 목표를 세우고<br>그에 맞춰 준비합니다.</p>
-      <p id="noteOld" hidden>국어 겨울방학 문법 과제(개념 복습 노트)는<br><b>1월 6일(수)</b>까지 제출해 주세요.</p>
-      <p id="noteNew" hidden>처음 오는 학생은 첫 수업 전에<br>준비물과 교재를 따로 안내드려요.</p>
+      <p><b>1–2월 8주 과정</b>은<br>3월 모의고사 <b>목표 등급</b>을 학생마다 세우고<br>그에 맞춰 준비합니다.</p>
+      <p>1학기 내신은 과목별 <b>고득점</b>을 목표로<br>기본기와 내신 대비를 함께 다져 갑니다.</p>
+      <p>과목별 겨울방학 과제는<br><b>1월 개강일</b>에 맞춰 제출합니다.</p>
     </div>
 
     <div class="err" id="err" role="alert"></div>
@@ -166,7 +182,7 @@ footer{text-align:center;color:var(--mut);font-size:12.5px;margin-top:22px}
 const EXEC = 'https://script.google.com/macros/s/AKfycbz-KSwwZZKMhBM85xiqYS02WHcYMd2VMQbWnwGnSYIm7HfA_bIgBl_wV9OJKTA8_pv0KA/exec';
 // 예비 대전예고1 2차 과정 (학원관리 시간표 기준) · 반별 개강일
 const GRADE = '예비고1';
-const KO = [['수', '1/6'], ['목', '1/7']];
+const KO = [['수', '1/6'], ['목', '1/7', 'full']];
 const EN = [['화', '1/5']];
 const MAJORS = ['음악과', '미술과', '무용과', '연극영화과'];
 const $ = s => document.querySelector(s);
@@ -191,12 +207,17 @@ if (P && P.n) {
 }
 $('#majorOpts').innerHTML = MAJORS.map(m => '<label class="opt"><input type="radio" name="major" value="' + m + '"' + (P && P.m === m ? ' checked' : '') + '><span>' + m + '</span></label>').join('');
 
-function dayOpt(name, d) { return '<label class="opt day"><input type="radio" name="' + name + '" value="' + d[0] + '요일반"><span>' + d[0] + '요일반 <small>' + d[1] + '(' + d[0] + ') 개강 · 5–8시</small></span></label>'; }
+function dayOpt(name, d) {
+  if (d[2] === 'full') return '<label class="opt day full"><input type="radio" name="' + name + '" value="' + d[0] + '요일반" disabled><span>' + d[0] + '요일반<b class="tag">정원 마감</b><small>' + d[1] + '(' + d[0] + ') 개강 · 신청이 마감됐어요</small></span></label>';
+  return '<label class="opt day"><input type="radio" name="' + name + '" value="' + d[0] + '요일반"><span>' + d[0] + '요일반 <small>' + d[1] + '(' + d[0] + ') 개강 · 5–8시</small></span></label>';
+}
+const GRADES = ['1등급', '2등급', '3등급', '4등급~'];
+function goalRow(id, subj) { return '<b>' + subj + '</b><div class="opts">' + GRADES.map(g => '<label class="opt"><input type="radio" name="' + id + subj + '" value="' + g + '"><span>' + g + '</span></label>').join('') + '</div>'; }
+$('#goalMock').innerHTML = goalRow('gm', '국어') + goalRow('gm', '영어');
+$('#goalNs').innerHTML = goalRow('gn', '국어') + goalRow('gn', '영어');
 function draw() {
   const kind = val('kind'), ko = val('ko'), en = val('en');
   $('#newOnly').hidden = kind !== '신규생';
-  $('#noteOld').hidden = kind !== '재원생';
-  $('#noteNew').hidden = kind !== '신규생';
   $('#koOpts').innerHTML = KO.map(d => dayOpt('ko', d)).join('');
   $('#enOpts').innerHTML = EN.map(d => dayOpt('en', d)).join('');
   [['ko', ko], ['en', en]].forEach(([n, v]) => { if (!v) return; const x = document.querySelector('input[name="' + n + '"][value="' + v + '"]'); if (x) x.checked = true; });
@@ -225,13 +246,16 @@ $('#f').addEventListener('submit', async ev => {
   const mid = kind === '신규생' ? $('#iMid').value.trim() : '';
   const tel = kind === '신규생' ? $('#iTel').value.trim() : '';
   const cur = kind + (P && P.c ? ' · ' + P.c : '') + (mid ? ' · ' + mid : '');
-  const data = { action: 'enrollSubmit', sid: P && P.id || '', name, grade: GRADE, cur, major, ko, en, worry: '', dir: tel ? '학부모 ' + tel : '', hope: '',
+  const gm = ['국어', '영어'].map(x => val('gm' + x) ? x + ' ' + val('gm' + x) : '').filter(Boolean).join(' · ');
+  const gn = ['국어', '영어'].map(x => val('gn' + x) ? x + ' ' + val('gn' + x) : '').filter(Boolean).join(' · ');
+  const hope = [gm ? '3월 모의 목표: ' + gm : '', gn ? '1학기 내신 목표: ' + gn : ''].filter(Boolean).join(' / ');
+  const data = { action: 'enrollSubmit', sid: P && P.id || '', name, grade: GRADE, cur, major, ko, en, worry: '', dir: tel ? '학부모 ' + tel : '', hope,
     gko: '', gen: '', hko: '', hen: '', msg: $('#msg').value.trim() };
   const b = $('#go'); b.disabled = true; b.textContent = '보내는 중…';
   try {
     const r = await fetch(EXEC, { method: 'POST', body: JSON.stringify(data) }).then(x => x.json());
     if (!r || r.error) throw new Error(r && r.error || '저장하지 못했어요');
-    $('#sum').innerHTML = [['이름', name + ' (예비고1 · ' + kind + ')'], ['국어', ko || '-'], ['영어', en || '-'], ['전달 내용', data.msg || '-']]
+    $('#sum').innerHTML = [['이름', name + ' (예비고1 · ' + kind + ')'], ['국어', ko || '-'], ['영어', en || '-'], ['목표', hope || '-'], ['전달 내용', data.msg || '-']]
       .map(x => '<div><b>' + x[0] + '</b> · ' + esc(x[1]) + '</div>').join('');
     $('#f').hidden = true; $('#done').hidden = false; window.scrollTo(0, 0);
   } catch (e) { err.textContent = (e.message || '저장하지 못했어요') + ' · 잠시 뒤 다시 눌러 주세요'; }
