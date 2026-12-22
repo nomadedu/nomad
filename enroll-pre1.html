@@ -84,7 +84,7 @@ textarea.in{min-height:96px;resize:vertical}
 .full small{color:#e03131!important;opacity:1!important;font-weight:700!important}
 .goal{display:grid;grid-template-columns:40px 1fr;gap:8px 10px;align-items:center;margin-top:8px}
 .goal>b{font-size:15px}
-.goal .opts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.goal .opts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .goal .opt span{min-height:40px;padding:7px 2px;font-size:14px;text-align:center;display:flex;align-items:center;justify-content:center;white-space:nowrap}
 .subj .opts{grid-template-columns:1fr}
 .subj .day .dn{border:0!important;background:none!important;padding:0!important;min-height:0!important;color:inherit!important;height:auto!important;flex-direction:row!important;justify-content:flex-start!important;display:flex;align-items:center;gap:6px;flex-wrap:nowrap;white-space:nowrap;font-size:19px;font-weight:800;letter-spacing:-.02em}
@@ -112,10 +112,10 @@ footer{text-align:center;color:var(--mut);font-size:12.5px;margin-top:22px}
   <form id="f" novalidate>
     <section class="card">
       <h2><i>1</i>학생 구분</h2>
-      <p class="lead">하나를 골라 주세요.</p>
+      <p class="lead">하나를 선택해 주십시오.</p>
       <div class="opts kind" id="kindOpts">
-        <label class="opt"><input type="radio" name="kind" value="신규생"><span>신규생<small>1월부터 처음 등록해요</small></span></label>
-        <label class="opt"><input type="radio" name="kind" value="재원생"><span>재원생<small>11–12월 1차 수업을 들었어요</small></span></label>
+        <label class="opt"><input type="radio" name="kind" value="신규생"><span>신규생<small>1월부터 처음 등록합니다</small></span></label>
+        <label class="opt"><input type="radio" name="kind" value="재원생"><span>재원생<small>11–12월 1차 수업을 수강했습니다</small></span></label>
       </div>
     </section>
 
@@ -130,7 +130,7 @@ footer{text-align:center;color:var(--mut);font-size:12.5px;margin-top:22px}
       </div>
       <div id="newOnly" hidden>
         <label class="f" for="iMid">출신 중학교</label><input class="in" id="iMid" placeholder="예) 탄방중">
-        <label class="f" for="iTel">학부모 연락처</label><input class="in" id="iTel" type="tel" inputmode="tel" placeholder="010-0000-0000 · 개강 안내를 보내드려요">
+        <label class="f" for="iTel">학부모 연락처</label><input class="in" id="iTel" type="tel" inputmode="tel" placeholder="010-0000-0000 · 개강 안내를 보내드립니다">
       </div>
       <label class="f">전공</label>
       <div class="opts" id="majorOpts"></div>
@@ -139,17 +139,17 @@ footer{text-align:center;color:var(--mut);font-size:12.5px;margin-top:22px}
 
     <section class="card">
       <h2><i>3</i>수강할 반</h2>
-      <p class="lead">수강할 과목의 반을 골라 주세요. 모든 정규 수업은 오후 5–8시예요.</p>
+      <p class="lead">수강할 과목의 반을 선택해 주십시오. 모든 정규 수업은 오후 5–8시입니다.</p>
       <div class="subj ko"><h3>국어</h3><div class="opts" id="koOpts"></div></div>
       <div class="subj en"><h3>영어</h3><div class="opts" id="enOpts"></div>
-        <p class="lvl">영어 화요일반은 수준별로 나눠 진행해요.<br>A반(기본 다지기) · B반(심화) 배정은 학원에서 따로 안내드려요.</p></div>
-      <p class="lead" style="margin:10px 0 0;font-size:13px">한 과목만 수강하면 그 과목 반만 골라 주세요. (고른 반을 다시 누르면 선택이 풀려요)</p>
-      <p class="tip">오후 3–5시에 학원에서 개인 자습하고 피드백 받는 것을 추천해요.</p>
+        <p class="lvl">영어 화요일반은 수준별로 나누어 진행합니다.<br>A반(기본 다지기) · B반(심화) 배정은 학원에서 따로 안내드립니다.</p></div>
+      <p class="lead" style="margin:10px 0 0;font-size:13px">한 과목만 수강하는 경우 해당 과목의 반만 선택합니다. (선택한 반을 다시 누르면 선택이 해제됩니다)</p>
+      <p class="tip">오후 3–5시 학원에서 개인 자습과 피드백을 함께 하는 것을 추천합니다.</p>
     </section>
 
     <section class="card">
       <h2><i>4</i>나의 목표</h2>
-      <p class="lead">1–2월 8주 동안 함께 세울 목표예요. 지금 생각하는 만큼 골라 주세요.</p>
+      <p class="lead">중등 마지막 시험 기준으로 현실적인 목표를 체크해 주세요.</p>
       <label class="f" style="margin-top:4px">3월 모의고사 목표 등급</label>
       <div class="goal" id="goalMock"></div>
       <label class="f">1학기 내신 목표</label>
@@ -158,13 +158,13 @@ footer{text-align:center;color:var(--mut);font-size:12.5px;margin-top:22px}
 
     <section class="card">
       <h2><i>5</i>전달하고 싶은 내용</h2>
-      <textarea class="in" id="msg" placeholder="선생님께 하고 싶은 말이나 궁금한 점을 편하게 적어 주세요."></textarea>
+      <textarea class="in" id="msg" placeholder="선생님께 하고 싶은 말이나 궁금한 점을 편하게 적어 주십시오."></textarea>
     </section>
 
-    <div class="note" style="text-align:justify;font-size:16px">
-      <p><b>1–2월 8주 과정</b>은 3월 모의고사 <b>목표 등급</b>을 학생마다 세우고 그에 맞춰 준비합니다.</p>
-      <p>1학기 내신은 과목별 <b>고득점</b>을 목표로 기본기와 내신 대비를 함께 다져 갑니다.</p>
-      <p>과목별 겨울방학 과제는 <b>1월 개강일</b>에 맞춰 제출합니다.</p>
+    <div class="note">
+      <p><b>1–2월 8주 과정</b>은<br>3월 모의고사 <b>목표 등급</b>을 학생마다 세우고<br>그에 맞춰 준비합니다.</p>
+      <p>1학기 내신은 과목별 <b>고득점</b>을 목표로<br>기본기와 내신 대비를 함께 다져 갑니다.</p>
+      <p>과목별 겨울방학 과제는<br><b>1월 개강일</b>에 맞춰 제출합니다.</p>
     </div>
 
     <div class="err" id="err" role="alert"></div>
@@ -172,13 +172,13 @@ footer{text-align:center;color:var(--mut);font-size:12.5px;margin-top:22px}
   </form>
 
   <section class="card done" id="done" hidden>
-    <h2>제출됐어요 : )</h2>
-    <p>확인 후 반 배정과 개강 안내를 드릴게요.</p>
+    <h2>제출되었습니다 : )</h2>
+    <p>확인 후 반 배정과 개강 안내를 드리겠습니다.</p>
     <div class="sum" id="sum"></div>
     <button class="btn ghost" id="again">수정해서 다시 제출하기</button>
   </section>
 
-  <footer>노마드국어영어학원 · 궁금하신 점은 언제든 편하게 말씀 주세요</footer>
+  <footer>노마드국어영어학원 · 궁금하신 점은 언제든 편하게 말씀 주십시오</footer>
 </div>
 
 <script>
@@ -215,7 +215,7 @@ function dayOpt(name, d) {
   if (d[2] === 'full') return '<label class="opt day full"><input type="radio" name="' + name + '" value="' + d[0] + '요일반" disabled><span><span class="dn">' + d[0] + '요일반<b class="tag">정원 마감</b></span><small>' + d[1] + '(' + d[0] + ') 개강 · 5–8시</small></span></label>';
   return '<label class="opt day"><input type="radio" name="' + name + '" value="' + d[0] + '요일반"><span><span class="dn">' + d[0] + '요일반</span><small>' + d[1] + '(' + d[0] + ') 개강 · 5–8시</small></span></label>';
 }
-const GRADES = ['1등급', '2등급', '3등급', '4등급~'];
+const GRADES = ['1등급', '2등급', '3등급'];
 function goalRow(id, subj) { return '<b>' + subj + '</b><div class="opts">' + GRADES.map(g => '<label class="opt"><input type="radio" name="' + id + subj + '" value="' + g + '"><span>' + g + '</span></label>').join('') + '</div>'; }
 $('#goalMock').innerHTML = goalRow('gm', '국어') + goalRow('gm', '영어');
 $('#goalNs').innerHTML = goalRow('gn', '국어') + goalRow('gn', '영어');
@@ -241,11 +241,11 @@ $('#f').addEventListener('submit', async ev => {
   ev.preventDefault();
   const err = $('#err'); err.textContent = '';
   const kind = val('kind');
-  if (!kind) { err.textContent = '신규생인지 재원생인지 골라 주세요'; return; }
+  if (!kind) { err.textContent = '신규생·재원생 중 하나를 선택해 주십시오'; return; }
   const name = P && P.n ? P.n : $('#iName').value.trim();
-  if (!name) { err.textContent = '학생 이름을 적어 주세요'; return; }
+  if (!name) { err.textContent = '학생 이름을 입력해 주십시오'; return; }
   const ko = val('ko'), en = val('en');
-  if (!ko && !en) { err.textContent = '수강할 반을 골라 주세요'; return; }
+  if (!ko && !en) { err.textContent = '수강할 반을 선택해 주십시오'; return; }
   const major = [val('major'), $('#majorEtc').value.trim()].filter(Boolean).join(' · ');
   const mid = kind === '신규생' ? $('#iMid').value.trim() : '';
   const tel = kind === '신규생' ? $('#iTel').value.trim() : '';
@@ -258,11 +258,11 @@ $('#f').addEventListener('submit', async ev => {
   const b = $('#go'); b.disabled = true; b.textContent = '보내는 중…';
   try {
     const r = await fetch(EXEC, { method: 'POST', body: JSON.stringify(data) }).then(x => x.json());
-    if (!r || r.error) throw new Error(r && r.error || '저장하지 못했어요');
+    if (!r || r.error) throw new Error(r && r.error || '저장하지 못했습니다');
     $('#sum').innerHTML = [['이름', name + ' (예비고1 · ' + kind + ')'], ['국어', ko || '-'], ['영어', en || '-'], ['목표', hope || '-'], ['전달 내용', data.msg || '-']]
       .map(x => '<div><b>' + x[0] + '</b> · ' + esc(x[1]) + '</div>').join('');
     $('#f').hidden = true; $('#done').hidden = false; window.scrollTo(0, 0);
-  } catch (e) { err.textContent = (e.message || '저장하지 못했어요') + ' · 잠시 뒤 다시 눌러 주세요'; }
+  } catch (e) { err.textContent = (e.message || '저장하지 못했습니다') + ' · 잠시 후 다시 눌러 주십시오'; }
   b.disabled = false; b.textContent = '제출하기';
 });
 $('#again').addEventListener('click', () => { $('#done').hidden = true; $('#f').hidden = false; window.scrollTo(0, 0); });
